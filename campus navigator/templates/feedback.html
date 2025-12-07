@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Feedback — Mallareddy University{% endblock %}
+
+{% block content %}
+  <h2>Feedback</h2>
+  <p class="small-muted">Send your feedback to help improve the navigator.</p>
+
+  <div class="card">
+    <form id="feedback-form" method="post" action="{{ url_for('feedback') }}">
+      <label>Name</label>
+      <input name="name" placeholder="Your name" />
+      <label>Email</label>
+      <input name="email" type="email" placeholder="you@school.edu" />
+      <label>Feedback</label>
+      <textarea name="message" rows="6" placeholder="Tell us what you liked or what to improve."></textarea>
+      <div style="margin-top:8px"><button class="btn primary" type="submit">Send Feedback</button></div>
+    </form>
+  </div>
+
+  {% if saved %}
+  <div class="card"><strong>Thanks — your feedback was recorded locally for this prototype.</strong></div>
+  {% endif %}
+
+{% endblock %}

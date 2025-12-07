@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Facilities — Mallareddy University{% endblock %}
+
+{% block content %}
+  <h2>Facilities</h2>
+  <p class="small-muted">Explore campus facilities and services.</p>
+
+  <div class="grid">
+    {% for f in facilities %}
+      <div class="card">
+        <h3>{{ f.name }}</h3>
+        <p class="muted">{{ f.count }} location{{ 's' if f.count>1 else '' }} available</p>
+        <div class="cta-row">
+          {% if f.sample %}
+            <a class="btn" href="{{ url_for('building_detail', bid=f.sample.id) }}">View</a>
+            <a class="btn" href="https://www.google.com/maps/search/{{ f.name|urlencode }}" target="_blank">Open on Map</a>
+          {% endif %}
+        </div>
+      </div>
+    {% else %}
+      <div class="card">No facilities found.</div>
+    {% endfor %}
+  </div>
+
+{% endblock %}

@@ -1,0 +1,3 @@
+Flask>=2.0
+
+# Optional: if you want to pin Leaflet locally (we use CDN in templates)

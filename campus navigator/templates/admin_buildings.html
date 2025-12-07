@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section style="max-width:900px;margin:0 auto;">
+  <h2 style="color:var(--primary-700);">Manage Buildings</h2>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div style="margin-bottom:1rem;">
+      {% for cat, msg in messages %}
+        {% if cat == 'success' %}
+            <div class="card" style="padding:0.6rem; background:linear-gradient(90deg,#e0f7ff,#fff); border-left:4px solid green;">
+        {% else %}
+            <div class="card" style="padding:0.6rem; background:#fff4f4; border-left:4px solid crimson;">
+        {% endif %}
+                <div class="card-body">{{ msg }}</div>
+            </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+  {% endwith %}
+
+  <form method="post" enctype="multipart/form-data" style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.25rem;">
+    <div>
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" required style="width:100%;padding:.6rem;border-radius:8px;border:1px solid rgba(0,0,0,0.08);" />
+    </div>
+    <div>
+      <label for="image">Image (optional)</label>
+      <input id="image" name="image" type="file" accept="image/*" style="width:100%;" />
+      <div style="margin-top:.5rem;"><img id="imagePreview" data-default="{{ url_for('static', filename='images/mru.svg') }}" src="{{ url_for('static', filename='images/mru.svg') }}" style="max-width:160px;border-radius:8px;"/></div>
+    </div>
+    <div>
+      <label for="lat">Latitude</label>
+      <input id="lat" name="lat" type="text" required style="width:100%;padding:.6rem;border-radius:8px;border:1px solid rgba(0,0,0,0.08);" />
+    </div>
+    <div>
+      <label for="lng">Longitude</label>
+      <input id="lng" name="lng" type="text" required style="width:100%;padding:.6rem;border-radius:8px;border:1px solid rgba(0,0,0,0.08);" />
+    </div>
+
+    <div style="grid-column:1 / -1;">
+      <label for="description">Description</label>
+      <textarea id="description" name="description" rows="3" style="width:100%;padding:.6rem;border-radius:8px;border:1px solid rgba(0,0,0,0.08);"></textarea>
+    </div>
+
+    <div style="grid-column:1 / -1;text-align:right;">
+      <button type="submit" style="background:linear-gradient(90deg,var(--primary),var(--primary-700));color:#fff;padding:.6rem 1rem;border:0;border-radius:8px;">Add Building</button>
+    </div>
+  </form>
+
+  <div style="margin-bottom:1rem;">
+    <small>Tip: Click on the map to pick coordinates for Latitude/Longitude fields.</small>
+    <div id="pickMap" style="width:100%;height:280px;border-radius:8px;overflow:hidden;margin-top:0.5rem;border:1px solid rgba(0,0,0,0.06);"></div>
+  </div>
+
+  <h3 style="margin-top:1rem;color:var(--primary-700);">Existing Buildings</h3>
+  <div class="grid">
+    {% for b in buildings %}
+      <div class="card">
+        <img class="card-img" src="{{ url_for('static', filename=b.image) if b.image else url_for('static', filename='images/mru.svg') }}" alt="{{ b.name }}" />
+        <div class="card-body">
+          <h4 class="card-title">{{ b.name }}</h4>
+          <p class="card-desc">{{ b.description }}</p>
+          <p style="font-size:.9rem;color:var(--muted);margin-top:.5rem;">Lat: {{ b.lat }} · Lng: {{ b.lng }}</p>
+          <div style="margin-top:.65rem;display:flex;gap:.5rem;">
+            <a href="{{ url_for('admin_building_edit', bid=b.id) }}" class="button" style="padding:.4rem .6rem;border-radius:6px;background:var(--surface);border:1px solid rgba(0,0,0,0.06);">Edit</a>
+            <form method="post" action="{{ url_for('admin_building_delete', bid=b.id) }}" class="delete-building-form" data-name="{{ b.name }}">
+              <button type="submit" style="padding:.4rem .6rem;border-radius:6px;background:#fff4f4;border:1px solid rgba(0,0,0,0.06);color:crimson;">Delete</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (function(){
+    // init a small map for picking coordinates
+    try {
+      const m = L.map('pickMap', { zoomControl: false }).setView([17.562937,78.441216], 17);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19, attribution:'© OpenStreetMap'}).addTo(m);
+      let pickMarker = null;
+      m.on('click', function(e){
+        const lat = e.latlng.lat.toFixed(6);
+        const lng = e.latlng.lng.toFixed(6);
+        document.getElementById('lat').value = lat;
+        document.getElementById('lng').value = lng;
+        if(pickMarker) m.removeLayer(pickMarker);
+        pickMarker = L.marker([lat,lng]).addTo(m);
+      });
+    } catch(err){
+      console.warn('pickMap init failed', err);
+    }
+  })();
+  // helpers: image validation + preview for new building form
+  function validateImageFile(file){
+    if(!file) return false;
+    const maxBytes = 2 * 1024 * 1024; // 2MB
+    if(file.size > maxBytes){ alert('Image is too large. Max size is 2 MB.'); return false; }
+    if(!file.type.startsWith('image/')){ alert('Invalid file type. Please select an image.'); return false; }
+    return true;
+  }
+
+  const addImageInput = document.getElementById('image');
+  if(addImageInput){
+    addImageInput.addEventListener('change', function(e){
+      const f = e.target.files && e.target.files[0];
+      if(!f) return;
+      const preview = document.getElementById('imagePreview');
+      const defaultPreview = preview && preview.dataset && preview.dataset.default ? preview.dataset.default : '';
+      if(!validateImageFile(f)){ e.target.value = ''; if(preview) preview.src = defaultPreview; return; }
+      const reader = new FileReader();
+      reader.onload = function(){ if(preview) preview.src = reader.result };
+      reader.readAsDataURL(f);
+    });
+  }
+
+  // delete confirmation (enhanced)
+  document.querySelectorAll('.delete-building-form').forEach(function(form){
+    form.addEventListener('submit', function(e){
+      const name = form.getAttribute('data-name') || 'this building';
+      if(!confirm('Are you sure you want to delete "' + name + '"? This cannot be undone.')){
+        e.preventDefault();
+      }
+    });
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{% block title %}Mallareddy University - Campus Navigator{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    <meta name="theme-color" content="#7A0F1A">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-row">
+        <div class="brand">
+          <a href="{{ url_for('index') }}"><h1>Mallareddy University</h1><div class="tag">Campus Navigator</div></a>
+        </div>
+        <nav class="main-nav">
+          <a href="{{ url_for('index') }}">Home</a>
+          <a href="{{ url_for('map_view') }}">Map</a>
+          <a href="{{ url_for('buildings') }}">Buildings</a>
+          <a href="{{ url_for('facilities') }}">Facilities</a>
+          <a href="{{ url_for('about') }}">About</a>
+          <a href="{{ url_for('contact') }}">Contact</a>
+          <a href="{{ url_for('feedback') }}">Feedback</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container site-main">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">&copy; 2025 Mallareddy University — Prototype Campus Navigator</div>
+    </footer>
+
+    {% if locations is defined %}
+    <script>const LOCATIONS = {{ locations|tojson }};</script>
+    {% else %}
+    <script>const LOCATIONS = [];</script>
+    {% endif %}
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    {% block extra_scripts %}{% endblock %}
+  </body>
+  </html>

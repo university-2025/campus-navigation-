@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Campus Map — Mallareddy University{% endblock %}
+
+{% block content %}
+  <h2>Campus Map</h2>
+  <p class="small-muted">Official campus map. Use the controls to view locations and open Google Maps for routing.</p>
+
+  <div class="map-card card">
+    <div style="width:100%;height:560px;border-radius:10px;overflow:hidden;">
+      <!-- Embedded Google My Maps (use the provided map only) -->
+      <iframe id="gmaps-embed" src="https://www.google.com/maps/d/u/0/embed?mid=1HbSD2_2H_c_4Gwm8S8BGl7IsZ0OR_Eg" width="100%" height="100%" style="border:0;" loading="lazy"></iframe>
+    </div>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;align-items:center;">
+      <button id="start-guidance" class="btn primary">Open Directions (Google Maps)</button>
+      <div id="map-hint" class="muted">Tip: click a building card from Buildings page to open directions here.</div>
+    </div>
+  </div>
+
+  <script>
+    // Map page behaviour: when called with ?target=<id>&autostart=1 open Google Maps directions to that POI
+    (function(){
+      const params = new URLSearchParams(window.location.search);
+      const target = params.get('target');
+      const autostart = params.get('autostart');
+      let currentPoi = null;
+      if(target){
+        // fetch pois.json to find coordinates
+        fetch('/static/pois.json').then(r=>r.json()).then(j=>{
+          const pois = j.pois || [];
+          const poi = pois.find(p=> p.id === target);
+          if(poi){ currentPoi = poi; }
+          if(autostart === '1' && currentPoi){
+            const gurl = `https://www.google.com/maps/dir/?api=1&destination=${currentPoi.lat},${currentPoi.lng}&travelmode=walking`;
+            window.open(gurl, '_blank');
+          }
+        }).catch(()=>{});
+      }
+
+      document.getElementById('start-guidance').addEventListener('click', ()=>{
+        if(currentPoi){
+          const gurl = `https://www.google.com/maps/dir/?api=1&destination=${currentPoi.lat},${currentPoi.lng}&travelmode=walking`;
+          window.open(gurl, '_blank');
+        } else {
+          alert('No destination set. Open a building from the Buildings page first.');
+        }
+      });
+    })();
+  </script>
+
+{% endblock %}

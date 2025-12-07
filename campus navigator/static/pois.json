@@ -1,0 +1,18 @@
+{
+  "pois": [
+    {"id": "b1", "name": "Main Administrative Building", "category": "Administration", "lat": 17.5437, "lng": 78.4322, "building_id": "admin", "floors": ["1","2","3"]},
+    {"id": "lib", "name": "Central Library", "category": "Library", "lat": 17.5431, "lng": 78.4316, "building_id": "lib", "floors": ["1","2"]},
+    {"id": "cafe", "name": "Campus Cafeteria", "category": "Food", "lat": 17.5429, "lng": 78.4326},
+    {"id": "hostelA", "name": "Hostel Block A", "category": "Hostel", "lat": 17.5442, "lng": 78.4318},
+    {"id": "sports", "name": "Sports Complex", "category": "Sports", "lat": 17.5422, "lng": 78.4330}
+  ],
+  "events": [
+    {"id":"e1","title":"Freshers Orientation","description":"Main auditorium, 10:00 AM","lat":17.5436,"lng":78.4320,"time":"2025-12-01T10:00:00"},
+    {"id":"e2","title":"Job Fair","description":"Sports complex, 11:00 AM","lat":17.5423,"lng":78.4331,"time":"2025-12-03T11:00:00"}
+  ],
+  "emergency": {
+    "security": "+91-40-0000-0001",
+    "medical": "+91-40-0000-0002",
+    "fire": "+91-40-0000-0003"
+  }
+}

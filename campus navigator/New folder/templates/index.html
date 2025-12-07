@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mallareddy University — Campus Navigator</title>
+
+  <!-- FontAwesome for icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+  <!-- Local CSS -->
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-left">
+      <svg class="logo" viewBox="0 0 24 24" width="34" height="34" aria-hidden>
+        <path fill="#6C7BFF" d="M12 2L2 7v6c0 5 5 9 10 9s10-4 10-9V7L12 2z"></path>
+      </svg>
+      <h1>Mallareddy University — Navigator</h1>
+    </div>
+    <div class="nav-right">
+      <button id="infoBtn" class="icon-btn" title="Info">ℹ️</button>
+    </div>
+  </nav>
+
+  <main class="main">
+    <section class="card">
+      <h2 class="card-title">🔗 Plan Your Route</h2>
+
+      <label class="label">From</label>
+      <div class="row">
+        <select id="startSelect" class="dropdown">
+          <option value="">Select starting point</option>
+        </select>
+        <button id="useMyLocation" class="small-btn" title="Use my current location">📍</button>
+      </div>
+
+      <div class="swap-row">
+        <button id="swapBtn" class="swap-btn" title="Swap">⇅</button>
+      </div>
+
+      <label class="label">To</label>
+      <select id="endSelect" class="dropdown">
+        <option value="">Select destination</option>
+      </select>
+
+      <button id="getDirBtn" class="btn">✈️ Get Directions</button>
+      <button id="cancelBtn" class="btn cancel" style="display:none">✖ Cancel Navigation</button>
+    </section>
+
+    <div id="map" class="map"></div>
+  </main>
+
+  <div id="instructions" class="instructions" hidden></div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <!-- Local JS -->
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

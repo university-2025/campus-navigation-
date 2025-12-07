@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Home — Mallareddy University Navigator{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <h2>Find your way around campus</h2>
+        <p class="lead">Quick routes, building maps, and step-by-step guidance for Mallareddy University.</p>
+
+        <div class="search-row">
+          <div style="position:relative;flex:1;">
+            <input id="search" placeholder="Search campus locations..." aria-label="Search campus locations" />
+            <div id="suggestions" class="suggestions" role="listbox" aria-label="Search suggestions"></div>
+          </div>
+          <button id="voice-btn">🎤</button>
+        </div>
+        <div id="voice-status" class="muted"></div>
+        <div class="cta-row">
+          <a class="btn primary" href="{{ url_for('map_view') }}">Open Map</a>
+          <a class="btn" href="{{ url_for('buildings') }}">Browse Buildings</a>
+        </div>
+      </div>
+
+      <div class="map-embed">
+        <iframe src="https://www.google.com/maps/d/u/0/embed?mid=1HbSD2_2H_c_4Gwm8S8BGl7IsZ0OR_Eg" loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <div class="why-grid">
+      <div class="card"><h3>Indoor floor plans</h3><p>Switch between floors for precise indoor navigation.</p></div>
+      <div class="card"><h3>Voice commands</h3><p>Say "navigate to library" to quickly start.</p></div>
+      <div class="card"><h3>Accessible</h3><p>Contrast-aware UI and clear guidance for everyone.</p></div>
+      <div class="card"><h3>Offline friendly</h3><p>Routes will fall back gracefully when offline.</p></div>
+    </div>
+  </section>
+{% endblock %}
+
+{% block extra_scripts %}
+  <script>document.body.classList.add('home');</script>
+{% endblock %}

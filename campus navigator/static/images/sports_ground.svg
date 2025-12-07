@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="180" viewBox="0 0 300 180">
+  <rect width="100%" height="100%" fill="#f0fff8"/>
+  <ellipse cx="150" cy="90" rx="90" ry="45" fill="#2e8b57"/>
+  <text x="150" y="95" font-family="Segoe UI, Arial" font-size="14" fill="#fff" text-anchor="middle">Sports Ground</text>
+</svg>

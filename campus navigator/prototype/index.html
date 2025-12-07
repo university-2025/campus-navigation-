@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MRU Campus Navigator — Prototype</title>
+  <link href="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="sidebar">
+    <div class="header-row">
+      <h2>MRU Campus — Prototype</h2>
+      <button id="theme-toggle" title="Toggle theme">🌙</button>
+    </div>
+    <div class="search-row">
+      <input id="search" placeholder="Search POIs (e.g., Library, Hostel)" />
+      <button id="voice-btn" title="Voice command">🎤</button>
+    </div>
+    <div id="voice-status" class="muted">Say: "Navigate to Library" or "Search for Cafeteria"</div>
+    <div id="poi-list"></div>
+    <div id="route-steps" class="hidden">
+      <h3>Directions</h3>
+      <div id="steps-list"></div>
+      <div style="margin-top:8px;display:flex;gap:8px;">
+        <button id="start-guidance">Start Guidance</button>
+        <button id="stop-guidance">Stop Guidance</button>
+      </div>
+    </div>
+    <div id="coord-check" class="muted" style="margin-top:10px"></div>
+    <hr />
+    <button id="toggle-admin" style="margin-bottom:8px">Open Admin Editor</button>
+    <div id="admin-panel" class="hidden">
+      <h3>POI Editor</h3>
+      <form id="poi-form">
+        <label>Name<br><input id="poi-name" required /></label><br>
+        <label>Category<br><input id="poi-category" /></label><br>
+        <label>Lat<br><input id="poi-lat" required /></label><br>
+        <label>Lng<br><input id="poi-lng" required /></label><br>
+        <label>Building ID (optional)<br><input id="poi-bid" /></label><br>
+        <button type="submit">Save POI</button>
+        <button id="clear-pois" type="button">Clear All (local)</button>
+        <button id="export-pois" type="button">Export JSON</button>
+      </form>
+
+      <hr />
+      <h4>Routing & Guidance</h4>
+      <p class="muted">Using OSRM public server for routing when no Mapbox token is provided (demo only).</p>
+      <label>Auto-advance threshold (meters)<br>
+        <input id="auto-advance-threshold" type="number" min="1" max="200" value="8" />
+      </label>
+      <p class="muted">Adjust how close (meters) the user must get to a maneuver to auto-advance.</p>
+      </form>
+    </div>
+    <div id="floor-controls" class="hidden">
+      <strong>Floor:</strong>
+      <div id="floors"></div>
+    </div>
+    <small>Center: 17.54324, 78.431956</small>
+  </div>
+  <div id="map"></div>
+
+  <script>
+    // Replace this with your Mapbox access token
+    const MAPBOX_ACCESS_TOKEN = 'YOUR_MAPBOX_ACCESS_TOKEN';
+  </script>
+  <script src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

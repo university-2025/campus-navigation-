@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="180" viewBox="0 0 300 180">
+  <rect width="100%" height="100%" fill="#fff8f0"/>
+  <rect x="60" y="40" width="180" height="80" fill="#cc6b00" rx="8"/>
+  <text x="150" y="95" font-family="Segoe UI, Arial" font-size="16" fill="#fff" text-anchor="middle">Cafeteria</text>
+</svg>

@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section style="max-width:900px;margin:0 auto;">
+  <h2 style="color:var(--primary-700);">Edit Building</h2>
+
+  <form method="post" enctype="multipart/form-data" style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.25rem;">
+    <div>
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" required style="width:100%;padding:.6rem;border-radius:8px;border:1px solid rgba(0,0,0,0.08);" value="{{ building.name }}" />
+    </div>
+    <div>
+      <label for="image">Replace Image (optional)</label>
+      <input id="image" name="image" type="file" accept="image/*" style="width:100%;" />
+      <div style="margin-top:.5rem;"><img id="preview" src="{{ url_for('static', filename=building.image) if building.image else url_for('static', filename='images/mru.svg') }}" style="max-width:160px;border-radius:8px;"/></div>
+    </div>
+    <div>
+      <label for="lat">Latitude</label>
+      <input id="lat" name="lat" type="text" required style="width:100%;padding:.6rem;border-radius:8px;border:1px solid rgba(0,0,0,0.08);" value="{{ building.lat }}" />
+    </div>
+    <div>
+      <label for="lng">Longitude</label>
+      <input id="lng" name="lng" type="text" required style="width:100%;padding:.6rem;border-radius:8px;border:1px solid rgba(0,0,0,0.08);" value="{{ building.lng }}" />
+    </div>
+
+    <div style="grid-column:1 / -1;">
+      <label for="description">Description</label>
+      <textarea id="description" name="description" rows="3" style="width:100%;padding:.6rem;border-radius:8px;border:1px solid rgba(0,0,0,0.08);">{{ building.description }}</textarea>
+    </div>
+
+    <div style="grid-column:1 / -1;text-align:right;">
+      <button type="submit" style="background:linear-gradient(90deg,var(--primary),var(--primary-700));color:#fff;padding:.6rem 1rem;border:0;border-radius:8px;">Save Changes</button>
+      <a href="{{ url_for('admin_buildings') }}" style="margin-left:0.5rem;">Cancel</a>
+    </div>
+  </form>
+
+    <div style="margin-bottom:1rem;">
+    <small>Tip: Click on the map to pick coordinates for Latitude/Longitude fields.</small>
+    <div id="pickMap" data-lat="{{ building.lat }}" data-lng="{{ building.lng }}" style="width:100%;height:280px;border-radius:8px;overflow:hidden;margin-top:0.5rem;border:1px solid rgba(0,0,0,0.06);"></div>
+  </div>
+
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.getElementById('image').addEventListener('change', function(e){
+    const f = e.target.files && e.target.files[0];
+    if(!f) return;
+    // validate
+    const maxBytes = 2 * 1024 * 1024;
+    if(f.size > maxBytes){ alert('Image is too large. Max size 2 MB.'); e.target.value = ''; return; }
+    if(!f.type.startsWith('image/')){ alert('Invalid file type. Please choose an image.'); e.target.value=''; return; }
+    const reader = new FileReader();
+    reader.onload = function(){ document.getElementById('preview').src = reader.result };
+    reader.readAsDataURL(f);
+  });
+
+  (function(){
+    try{
+      const container = document.getElementById('pickMap');
+      const lat0 = parseFloat(container.dataset.lat) || 17.562937;
+      const lng0 = parseFloat(container.dataset.lng) || 78.441216;
+      const m = L.map('pickMap', { zoomControl: false }).setView([lat0, lng0], 17);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19, attribution:'© OpenStreetMap'}).addTo(m);
+      let pickMarker = L.marker([lat0, lng0]).addTo(m);
+      m.on('click', function(e){
+        const lat = e.latlng.lat.toFixed(6);
+        const lng = e.latlng.lng.toFixed(6);
+        document.getElementById('lat').value = lat;
+        document.getElementById('lng').value = lng;
+        if(pickMarker) m.removeLayer(pickMarker);
+        pickMarker = L.marker([lat,lng]).addTo(m);
+      });
+    }catch(err){console.warn('pickMap init failed', err)}
+  })();
+  // ensure uploaded image in edit form is valid before submit
+  (function(){
+    const editForm = document.querySelector('form[method="post"][enctype]');
+    if(!editForm) return;
+    editForm.addEventListener('submit', function(e){
+      const inp = document.getElementById('image');
+      if(inp && inp.files && inp.files[0]){
+        const f = inp.files[0];
+        const maxBytes = 2 * 1024 * 1024;
+        if(f.size > maxBytes){ alert('Image is too large. Max size 2 MB.'); e.preventDefault(); return; }
+        if(!f.type.startsWith('image/')){ alert('Invalid file type. Please choose an image.'); e.preventDefault(); return; }
+      }
+    });
+  })();
+</script>
+{% endblock %}

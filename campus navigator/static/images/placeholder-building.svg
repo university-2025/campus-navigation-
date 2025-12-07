@@ -1,0 +1,7 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='800' height='480' viewBox='0 0 800 480'>
+  <rect width='800' height='480' fill='#f3f4f6'/>
+  <g fill='#7A0F1A' opacity='0.12'>
+    <rect x='60' y='80' width='620' height='320' rx='10'/>
+  </g>
+  <text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='#7A0F1A' font-family='Segoe UI, Roboto' font-size='24'>Building image placeholder</text>
+</svg>

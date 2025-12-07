@@ -1,0 +1,45 @@
+/* Reset & base */
+* { box-sizing: border-box; }
+html,body { height:100%; margin:0; font-family: Inter, Arial, sans-serif; background:#0f0f17; color:#fff; }
+
+/* Navbar */
+.navbar { display:flex; justify-content:space-between; align-items:center; padding:12px 18px; background:#0b0b10; border-bottom:1px solid rgba(255,255,255,0.04); }
+.nav-left { display:flex; align-items:center; gap:12px; }
+.logo { border-radius:6px; }
+h1 { margin:0; font-size:18px; font-weight:600; color:#eef0ff; }
+.icon-btn { background:none; border:none; color:#bfc6ff; font-size:18px; cursor:pointer; }
+
+/* Layout */
+.main { display:flex; gap:20px; padding:18px; height:calc(100% - 64px); }
+.card { width:420px; max-width:42%; background:#10101a; border-radius:12px; padding:22px; border:1px solid rgba(255,255,255,0.03); box-shadow:0 6px 18px rgba(15,15,25,0.6); }
+.card-title { margin:0 0 14px 0; font-size:20px; color:#dfe6ff; }
+.label { font-size:13px; color:#9fa8ff; margin-top:12px; display:block; margin-bottom:8px; }
+
+/* inputs */
+.dropdown { width:100%; padding:12px 14px; background:#0d0d14; color:#fff; border-radius:8px; border:1px solid rgba(255,255,255,0.03); font-size:15px; }
+.row { display:flex; gap:8px; align-items:center; }
+.small-btn { padding:10px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.04); background:#0f1016; cursor:pointer; color:#cfe0ff; }
+
+/* swap */
+.swap-row { display:flex; justify-content:center; margin:8px 0 6px 0; }
+.swap-btn { background:transparent; border:none; font-size:20px; color:#9aa2ff; cursor:pointer; transform:translateY(0); transition:transform .18s; }
+.swap-btn:active { transform:translateY(2px); }
+
+/* buttons */
+.btn { width:100%; margin-top:14px; padding:14px; font-size:16px; border-radius:10px; border:none; background:#4b57ff; color:white; cursor:pointer; box-shadow:0 6px 16px rgba(75,87,255,0.15); transition: transform .12s ease; }
+.btn:hover { transform:translateY(-2px); }
+.btn.cancel { background:#2b2b35; border:1px solid rgba(255,255,255,0.04); color:#ffd2d2; }
+
+/* map pane */
+.map { flex:1; border-radius:12px; overflow:hidden; min-height:480px; border:1px solid rgba(255,255,255,0.03); }
+
+/* instructions box (turn-by-turn) */
+.instructions { position:fixed; right:16px; bottom:18px; width:300px; max-width:40%; background:rgba(8,8,12,0.96); color:#fff; padding:12px; border-radius:10px; box-shadow:0 10px 30px rgba(0,0,0,0.6); border:1px solid rgba(255,255,255,0.03); font-size:14px; }
+
+/* responsive */
+@media (max-width:1000px) {
+  .main { flex-direction:column; padding:12px; }
+  .card { width:100%; max-width:none; }
+  .map { min-height:60vh; margin-top:12px; }
+  .instructions { width:90%; left:5%; right:5%; }
+}

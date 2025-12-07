@@ -1,0 +1,11 @@
+{
+  "name": "Mallareddy University Navigator",
+  "short_name": "MRU Navigator",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f6f9",
+  "theme_color": "#7A0F1A",
+  "icons": [
+    { "src": "/static/images/logo.svg", "sizes": "140x40", "type": "image/svg+xml" }
+  ]
+}

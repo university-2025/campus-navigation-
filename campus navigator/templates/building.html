@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}{{ poi.name }} — Building{% endblock %}
+
+{% block content %}
+  <div class="card building-detail">
+    <div class="detail-top" style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start">
+      <div style="flex:1;min-width:260px">
+        <h2>{{ poi.name }}</h2>
+        <div class="muted">{{ poi.category }}</div>
+        <p style="margin-top:12px">{{ poi.description or 'No description available for this building yet.' }}</p>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn primary" id="get-directions" href="https://www.google.com/maps/dir/?api=1&destination={{ poi.lat }},{{ poi.lng }}&travelmode=walking" target="_blank">Get Directions</a>
+          <button class="btn" id="voice-directions">Voice Guide</button>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&query={{ poi.lat }},{{ poi.lng }}" target="_blank">Open in Maps</a>
+        </div>
+      </div>
+      <div style="width:320px;max-width:40%;">
+        <div class="gallery">
+          {% for img in poi.images %}
+            <img src="{{ url_for('static', filename='images/' ~ img) }}" alt="{{ poi.name }} photo" />
+          {% else %}
+            <img src="{{ url_for('static', filename='images/placeholder-building.svg') }}" alt="placeholder" />
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <hr />
+    <h3>Location</h3>
+    <p class="muted">Latitude: {{ poi.lat }}, Longitude: {{ poi.lng }}</p>
+  </div>
+
+  <script>
+    // When user clicks voice-directions, open map page with the target and start guidance automatically
+    document.addEventListener('DOMContentLoaded', ()=>{
+      const btn = document.getElementById('voice-directions');
+      if(!btn) return;
+      btn.addEventListener('click', ()=>{
+        const url = '{{ url_for('map_view') }}?target={{ poi.id }}&autostart=1';
+        window.location = url;
+      });
+    });
+  </script>
+
+{% endblock %}

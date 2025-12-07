@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <section id="home">
+    <div class="search-box">
+      <input type="text" id="search" placeholder="Search campus locations..." />
+      <div class="suggestions" id="suggestions"></div>
+    </div>
+
+    <div class="home-cards" id="home-cards">
+      <!-- building cards injected by JS -->
+    </div>
+  </section>
+{% endblock %}

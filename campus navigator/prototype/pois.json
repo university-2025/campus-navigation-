@@ -1,0 +1,19 @@
+{
+  "pois": [
+    {"id": "b1", "name": "Main Administrative Building", "category": "Administration", "lat": 17.5437, "lng": 78.4322, "building_id": "admin", "floors": ["1","2","3"]},
+    {"id": "lib", "name": "Central Library", "category": "Library", "lat": 17.5431, "lng": 78.4316, "building_id": "lib", "floors": ["1","2"]},
+    {"id": "cafe", "name": "Campus Cafeteria", "category": "Food", "lat": 17.5429, "lng": 78.4326},
+    {"id": "hostelA", "name": "Hostel Block A", "category": "Hostel", "lat": 17.5442, "lng": 78.4318},
+    {"id": "sports", "name": "Sports Complex", "category": "Sports", "lat": 17.5422, "lng": 78.4330}
+  ],
+  "buildings": {
+    "lib": {
+      "name": "Central Library",
+      "center": [78.4316,17.5431],
+      "floors": {
+        "1": { "features": [{"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[78.4315,17.54305],[78.4317,17.54305],[78.4317,17.5432],[78.4315,17.5432],[78.4315,17.54305]]]}}]},
+        "2": { "features": [{"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[78.4315,17.54305],[78.4317,17.54305],[78.4317,17.5432],[78.4315,17.5432],[78.4315,17.54305]]]}}]}
+      }
+    }
+  }
+}

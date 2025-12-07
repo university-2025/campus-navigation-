@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Buildings — Mallareddy University{% endblock %}
+
+{% block content %}
+  <h2>Campus Buildings</h2>
+  <p class="small-muted">Explore buildings and floors. (Prototype list)</p>
+
+  <div class="grid">
+    {% for p in pois %}
+      <div class="card">
+        <h3>{{ p.name }}</h3>
+        <p class="muted">{{ p.category }}</p>
+        <div class="cta-row">
+          <a class="btn" href="{{ url_for('building_detail', bid=p.id) }}">Details</a>
+          <a class="btn" href="{{ url_for('map_view') }}?target={{ p.id }}">Open Map</a>
+        </div>
+      </div>
+    {% else %}
+      <div class="card"><p>No buildings defined yet.</p></div>
+    {% endfor %}
+  </div>
+{% endblock %}

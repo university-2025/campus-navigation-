@@ -1,0 +1,18 @@
+[
+  {"id":1,"name":"Main Gate","lat":17.562937,"lng":78.441216,"description":"Main entrance","image":"images/main_gate.svg"},
+  {"id":2,"name":"Admin Block","lat":17.563050,"lng":78.441050,"description":"Administration building","image":"images/admin_block.svg"},
+  {"id":3,"name":"Engineering Block A","lat":17.563200,"lng":78.441400,"description":"Engineering Block A","image":"images/engineering_a.svg"},
+  {"id":4,"name":"Engineering Block B","lat":17.562700,"lng":78.441600,"description":"Engineering Block B","image":"images/engineering_b.svg"},
+  {"id":5,"name":"Library","lat":17.562450,"lng":78.441000,"description":"Central Library with study zones","image":"images/library.svg"},
+  {"id":6,"name":"CSE Block","lat":17.562900,"lng":78.441900,"description":"Computer Science & Engineering","image":"images/cse_block.svg"},
+  {"id":7,"name":"MBA Block","lat":17.562550,"lng":78.441800,"description":"MBA / Management block","image":"images/mba_block.svg"},
+  {"id":8,"name":"Cafeteria","lat":17.562300,"lng":78.442100,"description":"Food Court / Canteen","image":"images/cafeteria.svg"},
+  {"id":9,"name":"Girls Hostel","lat":17.561900,"lng":78.441300,"description":"Girls Hostel","image":"images/girls_hostel.svg"},
+  {"id":10,"name":"Boys Hostel","lat":17.561700,"lng":78.441800,"description":"Boys Hostel","image":"images/boys_hostel.svg"},
+  {"id":11,"name":"Sports Ground","lat":17.563400,"lng":78.441900,"description":"Playground / Sports complex","image":"images/sports_ground.svg"},
+  {"id":12,"name":"Malla Reddy University","lat":17.562937,"lng":78.441216,"description":"Malla Reddy University - Maisammaguda Campus","image":"images/mru.svg"},
+  {"id":13,"name":"MRUH GYM","lat":17.5620,"lng":78.4769,"description":"University Gym","image":"images/mruh_gym.svg"},
+  {"id":14,"name":"Auditorium","lat":17.5615,"lng":78.4768,"description":"Auditorium and events","image":"images/auditorium.svg"},
+  {"id":15,"name":"Labs","lat":17.5622,"lng":78.4770,"description":"Computer / Engineering Labs","image":"images/labs.svg"},
+  {"id":16,"name":"Canteen","lat":17.5618,"lng":78.4765,"description":"Student Canteen / Food court","image":"images/canteen.svg"}
+]
